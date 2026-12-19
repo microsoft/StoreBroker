@@ -380,26 +380,12 @@ Set-StoreBrokerAuthentication -TenantId <tenantId> -Credential $cred
 
 #### Authenticating With The Proxy
 
-For most developers / companies, the above method of authentication is sufficient.  Usually, there
-are only a handful of people in any company that need access to the company's Developer account or
-need the permissions to publish updates, so having a ClientId/ClientSecret assigned to each of them
-is not that big of a problem.
+The legacy REST proxy hosting implementation and Azure Cloud Service deployment assets are no
+longer included in this repository. For new integrations, use the direct API authentication
+described above.
 
-For larger companies (like Microsoft) where there are _many_ different apps under the same developer
-account being published by _many_ different people, having to create and manage a large number of
-ClientId's (and ClientSecrets) becomes a security headache.
-
-At Microsoft, we solved this problem by creating a Proxy server for the API, and we've included all
-of the code and [documentation](RESTPROXY.md) in the event that you want to do the same. When using
-the Proxy, the Proxy is the only one that knows the `ClientId` and `ClientSecret`, and it
-performs all of the API requests on behalf of the user.  Then you only need to block access to the
-Proxy using [Windows Security Groups](https://technet.microsoft.com/en-us/library/cc960640.aspx).
-By default, the Proxy supports two levels of security: r/o (restricted to GET API requests) and
-r/w (all API requests).
-
-For more information on how to deploy your own Proxy, refer to its [documentation](RESTPROXY.md).
-
-If you have a Proxy up and running, then to use it, simply call:
+StoreBroker retains client-side support for existing compatible proxy deployments. To connect
+to an existing proxy, call:
 
 ```powershell
 Set-StoreBrokerAuthentication -UseProxy -ProxyEndpoint <proxyUri>

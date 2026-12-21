@@ -41,7 +41,6 @@
     <Compile Include="Documentation\GOVERNANCE.md" />
     <Compile Include="Documentation\USAGE.md" />
     <Compile Include="Documentation\PDP.md" />
-    <Compile Include="Documentation\RESTPROXY.md" />
     <Compile Include="Documentation\SETUP.md" />
     <Compile Include="Extensions\ConvertFrom-ExistingIapSubmission.ps1" />
     <Compile Include="Extensions\ConvertFrom-ExistingSubmission.ps1" />
